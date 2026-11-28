@@ -1,88 +1,123 @@
-// these will be our standard canvas size for now might change later
+// canvas size
 var canvasX = GetCanvasX();
 var canvasY = GetCanvasY();
 
-var circleX = 100;
-var circleY = 100;
-var circleD = 25;
+var circleX = [];
+var circleY = [];
+var circleSpeed = [];
+var circleSize = [];
+var circleColor = [];
+var circleCount = 8;
 
-var circleX2 = 700;
-var circleY2 = 600;
-var circleD2 = 25;
+var score = 0;
+var highScore = 0;
+var secondsLeft = 30;
+var startTime;
+var gameOver = false;
 
-var circleX3 = 100;
-var circleY3 = 300;
-var circleD3 = 25;
-
-var circleX4 = 300;
-var circleY4 = 200;
-var circleD4 = 25;
-
-var circleX5 = 600;
-var circleY5 = 400;
-var circleD5 = 25;
-
-var circleX6 = 600;
-var circleY6 = 100;
-var circleD6 = 25;
-
-var circleX7 = 100;
-var circleY7 = 80;
-var circleD7 = 25;
-
-var circleX8 = 350;
-var circleY8 = 600;
-var circleD8 = 25;
-
-// happens once on the project running
+// setup runs once
 function setup() {
     createCanvas(canvasX, canvasY);
+    startTime = millis();
+
+    // make 8 circles at random positions
+    for (var i = 0; i < circleCount; i++) {
+        circleX[i] = random(0, canvasX);
+        circleY[i] = random(0, canvasY);
+        circleSpeed[i] = random(2, 5);
+        circleSize[i] = random(25, 60);
+    }
+
+    circleColor[0] = "red";
+    circleColor[1] = "orange";
+    circleColor[2] = "yellow";
+    circleColor[3] = "green";
+    circleColor[4] = "blue";
+    circleColor[5] = "purple";
+    circleColor[6] = "pink";
+    circleColor[7] = "brown";
 }
 
-// runs 60 times a second to update things on screen
+// draw runs every frame
 function draw() {
-    background(110,150,200);
-    circle(circleX,circleY,circleD);
-    circleX = circleX + 4;
-    fill("red");
+    background(110, 150, 200);
 
-    circle(circleX2,circleY2,circleD2);
-    circleX2 = circleX2 - 2;
-    mouseXYPositions("black");
+    if (gameOver == false) {
+        // calculate how much time is left
+        var timePassed = floor((millis() - startTime) / 1000);
+        secondsLeft = 30 - timePassed;
 
-    circle(circleX3,circleY3,circleD3);
-    circleX3 = circleX3 + 3;
-    fill("green");
+        if (secondsLeft <= 0) {
+            secondsLeft = 0;
 
-    circle(circleX4,circleY4,circleD4);
-    circleX4 = circleX4 - 2;
-    fill("blue");
+            if (score > highScore) {
+                highScore = score;
+            }
 
-    circle(circleX5,circleY5,circleD5);
-    circleX5 = circleX5 - 3;
-    fill("purple");
+            score = 0;
+            gameOver = true;
+        }
 
-    circle(circleX6,circleY6,circleD6);
-    circleY6 = circleY6 + 3;
-    fill("orange");
+        // draw and move all circles
+        for (var i = 0; i < circleCount; i++) {
+            fill(circleColor[i]);
+            noStroke();
+            circle(circleX[i], circleY[i], circleSize[i]);
 
-    circle(circleX7,circleY7,circleD7);
-    circleY7 = circleY7 + 3;
-    fill("brown");
+            circleX[i] = circleX[i] + circleSpeed[i];
 
-    circle(circleX8,circleY8,circleD8);
-    circleY8 = circleY8 - 2;
-    fill("pink");
+            // if the circle leaves the screen, move it back to the left
+            if (circleX[i] > canvasX + circleSize[i]) {
+                circleX[i] = -circleSize[i];
+                circleY[i] = random(0, canvasY);
+            }
+        }
+
+        fill("black");
+        textSize(30);
+        textAlign(CENTER, TOP);
+        text("Time: " + secondsLeft, canvasX / 2, 20);
+    }
+    else {
+        // this appears when the timer reaches zero
+        fill("black");
+        textSize(50);
+        textAlign(CENTER, CENTER);
+        text("Time's Up!", canvasX / 2, canvasY / 2);
+    }
+
+    // show the score
+    fill("black");
+    textSize(30);
+    textAlign(LEFT, TOP);
+    text("Score: " + score, 20, 20);
+    text("High Score: " + highScore, 20, 55);
 }
 
+// escape closes the game
 function keyPressed() {
-    if(keyCode == EscapeKeyCode)
-        ClosedPage();
+    if (keyCode == EscapeKeyCode) {
+        ClosePage();
+    }
 }
 
+// mousePressed runs when the player clicks
 function mousePressed() {
-    if(MouseIsInsideBox(circleX, circleY, circleD, circleD)) {
-        console.log("Mouse clicked inside the circle");
+    if (gameOver == true) {
+        return;
+    }
 
+    // check each circle
+    for (var i = 0; i < circleCount; i++) {
+        var distance = dist(mouseX, mouseY, circleX[i], circleY[i]);
+
+        if (distance <= circleSize[i] / 2) {
+            score = score + 1;
+
+            // move the clicked circle back to the left
+            circleX[i] = -circleSize[i];
+            circleY[i] = random(0, canvasY);
+            break;
+        }
     }
 }
