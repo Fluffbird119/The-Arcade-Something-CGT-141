@@ -139,7 +139,7 @@ function mousePressed() {
     sessionStorage.setItem("boughtUpgrade1", "true");
   }
     if (!boughtUpgrade2 && 
-      MouseIsInsideBox(rect1X, rect1Y, rect1Width, rect1Height) && 
+      MouseIsInsideBox(rect2X, rect2Y, rect2Width, rect2Height) && 
       score >= 100) {
     
     score -= 100;
@@ -149,6 +149,54 @@ function mousePressed() {
     sessionStorage.setItem("score", score);
     sessionStorage.setItem("clickPower", clickPower);
     sessionStorage.setItem("boughtUpgrade2", "true");
+  }
+    if (!boughtUpgrade3 && 
+      MouseIsInsideBox(rect3X, rect3Y, rect3Width, rect3Height) && 
+      score >= 250) {
+    
+    score -= 250;
+    clickPower = 10;
+    boughtUpgrade3 = true;
+
+    sessionStorage.setItem("score", score);
+    sessionStorage.setItem("clickPower", clickPower);
+    sessionStorage.setItem("boughtUpgrade3", "true");
+  }
+    if (!boughtUpgrade4 && 
+      MouseIsInsideBox(rect4X, rect4Y, rect4Width, rect4Height) && 
+      score >= 500) {
+    
+    score -= 500;
+    clickPower = 25;
+    boughtUpgrade4 = true;
+
+    sessionStorage.setItem("score", score);
+    sessionStorage.setItem("clickPower", clickPower);
+    sessionStorage.setItem("boughtUpgrade4", "true");
+  }
+    if (!boughtUpgrade5 && 
+      MouseIsInsideBox(rect5X, rect5Y, rect5Width, rect5Height) && 
+      score >= 1000) {
+    
+    score -= 1000;
+    clickPower = 50;
+    boughtUpgrade5 = true;
+
+    sessionStorage.setItem("score", score);
+    sessionStorage.setItem("clickPower", clickPower);
+    sessionStorage.setItem("boughtUpgrade5", "true");
+  }
+    if (!boughtUpgrade6 && 
+      MouseIsInsideBox(rect6X, rect6Y, rect6Width, rect6Height) && 
+      score >= 5000) {
+    
+    score -= 5000;
+    clickPower = 100;
+    boughtUpgrade6 = true;
+
+    sessionStorage.setItem("score", score);
+    sessionStorage.setItem("clickPower", clickPower);
+    sessionStorage.setItem("boughtUpgrade6", "true");
   }
 }
 
