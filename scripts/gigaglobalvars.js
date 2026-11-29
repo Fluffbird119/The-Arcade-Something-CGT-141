@@ -26,7 +26,11 @@ function OpenPage(pageName) {
 }
 
 function ClosePage() {
-    history.back();
+    window.history.go(-1);
+}
+
+function BackToIndex() {
+    window.open("index.html", "_self");
 }
 
 // call this and pass in the name of the color you want the text to be ex: "black" to see the position of your mouse position displayed on screen
