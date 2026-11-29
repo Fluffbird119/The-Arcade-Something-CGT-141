@@ -43,6 +43,11 @@ var score = Number(urlParams.get("score")) || 0;
 
 var clickPower = Number(sessionStorage.getItem("clickPower")) || 1;
 var boughtUpgrade1 = sessionStorage.getItem("boughtUpgrade1") === "true";
+var boughtUpgrade2 = sessionStorage.getItem("boughtUpgrade2") === "true";
+var boughtUpgrade3 = sessionStorage.getItem("boughtUpgrade3") === "true";
+var boughtUpgrade4 = sessionStorage.getItem("boughtUpgrade4") === "true";
+var boughtUpgrade5 = sessionStorage.getItem("boughtUpgrade5") === "true";
+var boughtUpgrade6 = sessionStorage.getItem("boughtUpgrade6") === "true";
 
 // happens once on the project running
 function setup() {
@@ -64,53 +69,58 @@ if (!boughtUpgrade1) {
     text("+2",canvasX/4.8,canvasY/2.9);
 }
 
+if (!boughtUpgrade2) {
     fill("white")
     strokeWeight(5)
     stroke("black")
     rect(rect2X,rect2Y,rect2Width,rect2Height);
 
+    textSize(30);
+    text("+5",canvasX/2.07,canvasY/2.9);
+}
+
+if (!boughtUpgrade3) {
     fill("white")
     strokeWeight(5)
     stroke("black")
     rect(rect3X,rect3Y,rect3Width,rect3Height);
 
+    textSize(30);
+    text("+10",canvasX/1.29,canvasY/2.9);
+}
+
+if (!boughtUpgrade4) {
     fill("white")
     strokeWeight(5)
     stroke("black")
     rect(rect4X,rect4Y,rect4Width,rect4Height);
 
+    textSize(30);
+    text("+25",canvasX/4.5,canvasY/1.45);
+}
+
+if (!boughtUpgrade5) {
     fill("white")
     strokeWeight(5)
     stroke("black")
     rect(rect5X,rect5Y,rect5Width,rect5Height);
 
+    textSize(30);
+    text("+50",canvasX/2.07,canvasY/1.45);
+}
+
+if (!boughtUpgrade6) {
     fill("white")
     strokeWeight(5)
     stroke("black")
     rect(rect6X,rect6Y,rect6Width,rect6Height);
 
-    textSize(35);
-    text("Store",canvasX/2,canvasY/10);
-
-    textSize(30);
-    text("+2",canvasX/4.8,canvasY/2.9);
-
-    textSize(30);
-    text("+5",canvasX/2.07,canvasY/2.9);
-
-    textSize(30);
-    text("+10",canvasX/1.29,canvasY/2.9);
-
-    textSize(30);
-    text("+25",canvasX/4.5,canvasY/1.45);
-
-    textSize(30);
-    text("+50",canvasX/2.07,canvasY/1.45);
-
     textSize(30);
     text("+100",canvasX/1.29,canvasY/1.45);
+}
 
-
+    textSize(35);
+    text("Store",canvasX/2,canvasY/10);
     
     mouseXYPositions("black");
 }
@@ -127,6 +137,18 @@ function mousePressed() {
     sessionStorage.setItem("score", score);
     sessionStorage.setItem("clickPower", clickPower);
     sessionStorage.setItem("boughtUpgrade1", "true");
+  }
+    if (!boughtUpgrade2 && 
+      MouseIsInsideBox(rect1X, rect1Y, rect1Width, rect1Height) && 
+      score >= 100) {
+    
+    score -= 100;
+    clickPower = 5;
+    boughtUpgrade2 = true;
+
+    sessionStorage.setItem("score", score);
+    sessionStorage.setItem("clickPower", clickPower);
+    sessionStorage.setItem("boughtUpgrade2", "true");
   }
 }
 
