@@ -60,7 +60,7 @@ function mousePressed(){
 
 function keyPressed(){
     if(keyCode == EscapeKeyCode){
-        ClosePage();
+        BackToIndex();
     }
 }
 //session storage
