@@ -149,6 +149,7 @@ function mousePressed() {
     sessionStorage.setItem("score", score);
     sessionStorage.setItem("clickPower", clickPower);
     sessionStorage.setItem("boughtUpgrade2", "true");
+    
   }
 }
 
