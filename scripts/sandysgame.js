@@ -81,7 +81,7 @@ function draw() {
 // Enter uses the screen button; Escape goes back; thus, space drops the hook while it is swinging during the play.
 function keyPressed() {
     if (keyCode == EscapeKeyCode) {
-        ClosePage();
+        BackToIndex();
     }
     if (keyCode == SpaceBarKeyCode && gameState == "playing" && hookState == "swinging") {
         hookState = "dropping";

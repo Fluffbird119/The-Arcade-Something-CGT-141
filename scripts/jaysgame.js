@@ -300,20 +300,20 @@ function keyPressed() {
         playerTutorial = false;
     }
     else if (playerLost == true) {
-        ClosePage();
+        BackToIndex();
     }
     else if (keyCode == SpaceBarKeyCode && playerGrounded == true) {
         playerGrounded = false;
         playerJumping = true;
     }
     else if (keyCode == EscapeKeyCode) {
-        ClosePage();
+        BackToIndex();
     }
 }
 
 function mousePressed() {
     if (playerLost == true) {
-        ClosePage();
+        BackToIndex();
     }
     else if (playerTutorial == true) {
         playerTutorial = false;

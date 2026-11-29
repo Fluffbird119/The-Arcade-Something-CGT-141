@@ -97,7 +97,7 @@ function draw() {
 // escape closes the game
 function keyPressed() {
     if (keyCode == EscapeKeyCode) {
-        ClosePage();
+        BackToIndex();
     }
 }
 
