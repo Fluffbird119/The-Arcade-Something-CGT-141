@@ -60,6 +60,8 @@ function mousePressed(){
 
 function keyPressed(){
     if(keyCode == EscapeKeyCode){
+        score = 0;
+        sessionStorage.setItem("score", score);
         ClosePage();
     }
 }
