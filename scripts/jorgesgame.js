@@ -29,15 +29,15 @@ function draw() {
 if (playerTutorial == true) {
         fill("black");
         textSize(50);
-        text("How to Play", canvasX / 2, canvasY / 4);
+        text("How to Play", canvasX/2, canvasY/4);
 
-        textSize(22);
-        text("Click the egg to earn points", canvasX / 2, canvasY / 4 + 70);
-        text("Click the Store button to buy upgrades", canvasX / 2, canvasY / 4 + 110);
-        text("Press Escape to exit", canvasX / 2, canvasY / 4 + 150);
+        textSize(25);
+        text("Click the egg to earn points", canvasX/2, canvasY/2.2);
+        text("Click the Store button to buy upgrades", canvasX/2, canvasY/2);
+        text("Press Escape to exit", canvasX/2, canvasY/1.85);
 
-        textSize(18);
-        text("Click anywhere or press any key to continue", canvasX / 2, canvasY / 4 + 220);
+        textSize(25);
+        text("Click anywhere or press any key to continue", canvasX/2, canvasY/1.5);
 
         // Stop the rest of the game from running while in tutorial
         return;
