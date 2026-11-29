@@ -65,8 +65,8 @@ if (!boughtUpgrade1) {
     stroke("black")
     rect(rect1X,rect1Y,rect1Width,rect1Height);
 
-    textSize(30);
-    text("+2",canvasX/4.8,canvasY/2.9);
+    textSize(25);
+    text("+2\n(50 clicks)",canvasX/4.8,canvasY/2.9);
 }
 
 if (!boughtUpgrade2) {
@@ -75,8 +75,8 @@ if (!boughtUpgrade2) {
     stroke("black")
     rect(rect2X,rect2Y,rect2Width,rect2Height);
 
-    textSize(30);
-    text("+5",canvasX/2.07,canvasY/2.9);
+    textSize(25);
+    text("+5\n(100 clicks)",canvasX/2.05,canvasY/2.9);
 }
 
 if (!boughtUpgrade3) {
@@ -85,8 +85,8 @@ if (!boughtUpgrade3) {
     stroke("black")
     rect(rect3X,rect3Y,rect3Width,rect3Height);
 
-    textSize(30);
-    text("+10",canvasX/1.29,canvasY/2.9);
+    textSize(25);
+    text("+10\n(250 clicks)",canvasX/1.29,canvasY/2.9);
 }
 
 if (!boughtUpgrade4) {
@@ -95,8 +95,8 @@ if (!boughtUpgrade4) {
     stroke("black")
     rect(rect4X,rect4Y,rect4Width,rect4Height);
 
-    textSize(30);
-    text("+25",canvasX/4.5,canvasY/1.45);
+    textSize(25);
+    text("+25\n(500 clicks)",canvasX/4.7,canvasY/1.45);
 }
 
 if (!boughtUpgrade5) {
@@ -105,8 +105,8 @@ if (!boughtUpgrade5) {
     stroke("black")
     rect(rect5X,rect5Y,rect5Width,rect5Height);
 
-    textSize(30);
-    text("+50",canvasX/2.07,canvasY/1.45);
+    textSize(25);
+    text("+50\n(1000 clicks)",canvasX/2.05,canvasY/1.45);
 }
 
 if (!boughtUpgrade6) {
@@ -115,14 +115,18 @@ if (!boughtUpgrade6) {
     stroke("black")
     rect(rect6X,rect6Y,rect6Width,rect6Height);
 
-    textSize(30);
-    text("+100",canvasX/1.29,canvasY/1.45);
+    textSize(25);
+    text("+100\n(5000 clicks)",canvasX/1.285,canvasY/1.45);
 }
 
-    textSize(35);
+    textSize(25);
     text("Store",canvasX/2,canvasY/10);
+
+    textSize(25);
+    text("Score: " + score, canvasX/2, canvasY/7.5);
     
     mouseXYPositions("black");
+
 }
 
 function mousePressed() {
