@@ -38,6 +38,12 @@ var rect6Width = 150;
 var rect6Height = 150;
 var rect6Width = 150;
 
+const urlParams = new URLSearchParams(window.location.search);
+var score = Number(urlParams.get("score")) || 0;
+
+var clickPower = Number(sessionStorage.getItem("clickPower")) || 1;
+var boughtUpgrade1 = sessionStorage.getItem("boughtUpgrade1") === "true";
+
 // happens once on the project running
 function setup() {
     createCanvas(canvasX, canvasY);
@@ -46,12 +52,17 @@ function setup() {
 
 function draw(){
     mouseXYPositions("black");
-    background("tan")
+    background("cornflowerblue")
 
+if (!boughtUpgrade1) {
     fill("white")
     strokeWeight(5)
     stroke("black")
     rect(rect1X,rect1Y,rect1Width,rect1Height);
+
+    textSize(30);
+    text("+2",canvasX/4.8,canvasY/2.9);
+}
 
     fill("white")
     strokeWeight(5)
@@ -104,13 +115,24 @@ function draw(){
     mouseXYPositions("black");
 }
 
-function mousePressed(){
-    if(MouseIsInsideBox && score >= 50(rect1X,rect1Y,rect1Width,rect1Height))
-    background("red")
-    }
+function mousePressed() {
+  if (!boughtUpgrade1 && 
+      MouseIsInsideBox(rect1X, rect1Y, rect1Width, rect1Height) && 
+      score >= 50) {
+    
+    score -= 50;
+    clickPower = 2;
+    boughtUpgrade1 = true;
+
+    sessionStorage.setItem("score", score);
+    sessionStorage.setItem("clickPower", clickPower);
+    sessionStorage.setItem("boughtUpgrade1", "true");
+  }
+}
 
 function keyPressed(){
     if(keyCode == EscapeKeyCode){
+        sessionStorage.setItem("score", score);
         ClosePage();
     }
 }

@@ -11,10 +11,11 @@ var buttonHeight = 50;
 var buttonX = canvasX/2 - buttonWidth/2;
 var buttonY = canvasY-125 - buttonHeight/2;
 
-
-var score = 0;
 var scoreTextSize = 20;
 var playerTutorial = true;
+
+var score = Number(sessionStorage.getItem("score")) || 0;
+var clickPower = Number(sessionStorage.getItem("clickPower")) || 1;
 
 // happens once on the project running
 function setup() {
@@ -46,15 +47,15 @@ function draw() {
 
 function mousePressed(){
     if(MouseIsInsideBox(buttonX,buttonY,buttonWidth,buttonHeight)){
+        sessionStorage.setItem("score", score);
         OpenPage("jorgestore.html?score="+score);
     }
 
     if(dist(mouseX,mouseY,eggX,eggY) < 85)
     {
-        score=score+1;
-        console.log("bug")
+        score += clickPower;
+        sessionStorage.setItem("score", score);
     }
-
 }
 
 function keyPressed(){
