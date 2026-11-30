@@ -26,6 +26,22 @@ function setup() {
 // runs 60 times a second to update things on screen
 function draw() {
     background("tan")
+if (playerTutorial == true) {
+        fill("black");
+        textSize(50);
+        text("How to Play", canvasX/2, canvasY/4);
+
+        textSize(25);
+        text("Click the egg to earn points", canvasX/2, canvasY/2.2);
+        text("Click the Store button to buy upgrades", canvasX/2, canvasY/2);
+        text("Press Escape to exit", canvasX/2, canvasY/1.85);
+
+        textSize(25);
+        text("Click anywhere or press any key to continue", canvasX/2, canvasY/1.5);
+
+        // Stop the rest of the game from running while in tutorial
+        return;
+    }
 
     fill("white")
     strokeWeight(5)
@@ -46,6 +62,10 @@ function draw() {
 }
 
 function mousePressed(){
+    if (playerTutorial == true) {
+    playerTutorial = false;
+    return;
+    }
     if(MouseIsInsideBox(buttonX,buttonY,buttonWidth,buttonHeight)){
         sessionStorage.setItem("score", score);
         OpenPage("jorgestore.html?score="+score);
@@ -59,6 +79,10 @@ function mousePressed(){
 }
 
 function keyPressed(){
+    if (playerTutorial == true) {
+    playerTutorial = false;
+    return;
+    }
     if(keyCode == EscapeKeyCode){
         BackToIndex();
     }
