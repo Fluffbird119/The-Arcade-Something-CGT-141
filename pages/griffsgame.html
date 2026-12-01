@@ -1,19 +1,163 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <title>Ping Pong | The Arcade</title>
+  <script defer src="../libraries/p5.min.js"></script>
+  <script defer src="../scripts/gigaglobalvars.js"></script>
+  <script defer src="../scripts/griffsgame.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, sans-serif;
+      background: #000000;
+      color: #f8f5ee;
+    }
 
-  <!-- Linking with our scripts -->
-  <script language="javascript" type="text/javascript" src="../libraries/p5.min.js"></script>
-  <script language="javascript" type="text/javascript" src="../scripts/gigaglobalvars.js"></script>
-  <script language="javascript" type="text/javascript" src="../scripts/griffsgame.js"></script>
-  
-  <!-- This line removes any default padding and style.
-       You might only need one of these values set. -->
-  <style> body { padding: 0; margin: 0; } </style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: radial-gradient(ellipse at top, #231c12, #000000 58%);
+    }
+
+    main {
+      width: min(calc(100% - 32px), 842px, max(420px, calc((100svh - 164px) * 1.147)));
+      margin: 0 auto;
+      padding: 16px 0;
+    }
+
+    header,
+    .scoreboard,
+    .player {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header { margin-bottom: 12px; }
+
+    h1 {
+      margin: 0;
+      color: #cfb991;
+      font-size: clamp(1.5rem, 5vw, 2.25rem);
+      letter-spacing: -0.04em;
+    }
+
+    button {
+      padding: 9px 15px;
+      border: 1px solid #cfb991;
+      border-radius: 8px;
+      color: #000000;
+      background: #cfb991;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    button:hover { background: #ebd99f; }
+
+    button:focus-visible {
+      outline: 2px solid #ebd99f;
+      outline-offset: 3px;
+    }
+
+    .scoreboard {
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .player {
+      flex: 1;
+      min-width: 0;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid #59482e;
+      border-radius: 10px;
+      background: #16130e;
+      color: var(--player-color);
+    }
+
+    .player--left { --player-color: #cfb991; }
+    .player--right { --player-color: #f8f5ee; }
+
+    .player-name {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 0.875rem;
+      font-weight: 650;
+    }
+
+    .keys {
+      display: flex;
+      gap: 4px;
+    }
+
+    kbd {
+      min-width: 1.45rem;
+      padding: 0 4px;
+      border: 1px solid #6d5737;
+      border-radius: 4px;
+      color: #f0e3cb;
+      background: #2a2217;
+      font: 600 0.8rem / 1.35 system-ui, sans-serif;
+      text-align: center;
+    }
+
+    output {
+      font-size: clamp(1.5rem, 6vw, 2.125rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .court {
+      overflow: hidden;
+      border: 1px solid #59482e;
+      border-radius: 12px;
+      background: #080705;
+    }
+
+    .court canvas {
+      display: block;
+      width: 100% !important;
+      height: auto !important;
+    }
+
+    @media (max-width: 400px) {
+      .player { padding-inline: 8px; }
+    }
+  </style>
 </head>
 
 <body>
+  <main>
+    <header>
+      <h1>Ping Pong</h1>
+      <button id="match-button" type="button">Start match</button>
+    </header>
+
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div class="player player--left">
+        <div>
+          <span class="player-name">Player 1</span>
+          <span class="keys"><kbd>W</kbd><kbd>S</kbd></span>
+        </div>
+        <output id="left-score" aria-label="Player 1 score">0</output>
+      </div>
+      <div class="player player--right">
+        <div>
+          <span class="player-name">Player 2</span>
+          <span class="keys"><kbd aria-label="Up arrow">↑</kbd><kbd aria-label="Down arrow">↓</kbd></span>
+        </div>
+        <output id="right-score" aria-label="Player 2 score">0</output>
+      </div>
+    </section>
+
+    <div id="court" class="court" role="img" aria-label="Ping Pong court"></div>
+  </main>
 </body>
 </html>
