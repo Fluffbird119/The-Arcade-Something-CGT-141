@@ -89,9 +89,9 @@ function ButtonsAndText() {
 
 // this is an inbuilt function that fires whenever you press a key
 function keyPressed() {
-  if (keyCode == EscapeKeyCode) {
-    ClosePage();
-  }
+  //if (keyCode == EscapeKeyCode) {
+    //ClosePage();
+  //}
 }
 
 function mousePressed() {
