@@ -184,4 +184,7 @@ function keyPressed() {
     if (keyCode === UP_ARROW || keyCode === DOWN_ARROW) {
         return false;
     }
+    if (keyCode == EscapeKeyCode) {
+        BackToIndex();
+    }
 }
