@@ -58,7 +58,7 @@ if (playerTutorial == true) {
     textSize(20);
     text("Store",canvasX/2,canvasY=625);
 
-    mouseXYPositions("black");
+    //mouseXYPositions("black");
 }
 
 function mousePressed(){

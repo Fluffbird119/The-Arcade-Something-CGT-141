@@ -125,8 +125,7 @@ if (!boughtUpgrade6) {
     textSize(25);
     text("Score: " + score, canvasX/2, canvasY/7.5);
     
-    mouseXYPositions("black");
-
+    //mouseXYPositions("black");
 }
 
 function mousePressed() {
