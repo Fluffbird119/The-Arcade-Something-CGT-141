@@ -54,6 +54,16 @@ function MouseIsInsideBox(x, y, width, height) {
     }
 }
 
+// if you are using rectMode(Center) then use this for mouse-rect collision
+function MouseIsInsideCenteredBox(x, y, width, height) {
+    if (mouseX > x - (width / 2) && mouseX < x + (width / 2) && mouseY > y - (height / 2) && mouseY < y + (height / 2)) {
+        return true;
+    }
+    else {
+        return false;
+    }
+}
+
 // checks if two boxes overlap
 function ObjectInsideBox(objectX, objectY, objectWidth, objectHeight, boxX, boxY, boxWidth, boxHeight) {
     if (objectX + objectWidth > boxX && objectX < boxX + boxWidth && objectY + objectHeight > boxY && objectY < boxY + boxHeight) {

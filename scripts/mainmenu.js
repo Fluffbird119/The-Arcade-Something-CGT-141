@@ -5,21 +5,41 @@ var canvasY = GetCanvasY();
 var buttonWidth = 150;
 var buttonHeight = 75;
 
-var jayGameButtonX = (canvasX - buttonWidth) / 2;
-var jayGameButtonY = canvasY / 10;
-var devGameButtonX = (canvasX - buttonWidth) / 9;
-var devGameButtonY = (canvasY * 13) / 30;
-var griffGameButtonX = ((canvasX - buttonWidth) * 8) / 9;;
-var griffGameButtonY = (canvasY * 13) / 30;
-var jorgeGameButtonX = (canvasX - buttonWidth) / 4;
-var jorgeGameButtonY = (canvasY * 23) / 30;
-var sandyGameButtonX = ((canvasX - buttonWidth) * 3) / 4;
-var sandyGameButtonY = (canvasY * 23) / 30;
+var jayGameButtonX = (canvasX) / 2;
+var jayGameButtonY = canvasY / 10 + 25;
+var devGameButtonX = (canvasX * 1.5) / 9;
+var devGameButtonY = (canvasY * 13) / 30 + 25;
+var griffGameButtonX = ((canvasX) * 7.5) / 9;;
+var griffGameButtonY = (canvasY * 13) / 30 + 25;
+var jorgeGameButtonX = (canvasX) / 4;
+var jorgeGameButtonY = (canvasY * 23) / 30 + 25;
+var sandyGameButtonX = ((canvasX) * 3) / 4;
+var sandyGameButtonY = (canvasY * 23) / 30 + 25;
+
+var angle = 55;
+var speed = 0.001;
+var radius = 300;
+
+var nextRotateTime = 0;
+var timeBetweenRotate = 1;
+
+var ferrisWheel;
+var wheelX = 0;
+var wheelY = 0;
+var wheelW = 800;
+var wheelH = 800;
+var wheelAngle = 0;
+
+function preload() {
+  ferrisWheel = loadImage("../images/jaysimages/ferris wheel attempt 1.png");
+}
 
 // happens once on the project starting
 function setup()
 { 
-  createCanvas(canvasX, canvasY); 
+  createCanvas(canvasX, canvasY);
+
+  rectMode(CENTER);
 }
 
 // runs 60 times a second to update things on screen
@@ -28,11 +48,46 @@ function draw()
   background(181, 116, 222); 
   fill(124, 185, 9);
 
+  push();
+  translate(canvasX / 2, canvasY / 2);
+  rotate(wheelAngle);
+  image(ferrisWheel, wheelX - wheelW / 2, wheelY - wheelH / 2, wheelW, wheelH);
+  pop();
+  wheelAngle += speed;
+
   textAlign(CENTER, CENTER);
   textSize(50); 
   text("The Arcade Something", canvasX / 2, canvasY / 3);
 
+  let centerX = width / 2;
+  let centerY = height / 2;
+  let step = (2 * PI) / 5;
+
+  jayGameButtonX = centerX + cos(angle) * radius;
+  jayGameButtonY = centerY + sin(angle) * radius;
+
+  devGameButtonX = centerX + cos(angle - step) * radius;
+  devGameButtonY = centerY + sin(angle - step) * radius;
+
+  griffGameButtonX = centerX + cos(angle - step * 2) * radius;
+  griffGameButtonY = centerY + sin(angle - step * 2) * radius;
+
+  jorgeGameButtonX = centerX + cos(angle - step * 3) * radius;
+  jorgeGameButtonY = centerY + sin(angle - step * 3) * radius;
+
+  sandyGameButtonX = centerX + cos(angle - step * 4) * radius;
+  sandyGameButtonY = centerY + sin(angle - step * 4) * radius;
+
+
   ButtonsAndText();
+
+  // if (seconds() >= nextRotateTime) {
+  //   angle += speed;
+  //   nextRotateTime = seconds() + timeBetweenRotate;
+  // }
+
+  angle += speed;
+  
 
   // mouseXYPositions("black");
 }
@@ -42,49 +97,55 @@ function ButtonsAndText() {
   textSize(24);
 
   // alternate between checking if mouse is in a box and then drawing box with new color if so
-  if (MouseIsInsideBox(jayGameButtonX, jayGameButtonY, buttonWidth, buttonHeight)) {
+  if (MouseIsInsideCenteredBox(jayGameButtonX, jayGameButtonY, buttonWidth, buttonHeight)) {
     fill("orange");
   }
   rect(jayGameButtonX, jayGameButtonY, buttonWidth, buttonHeight);
   fill("black");
-  text("jay game", jayGameButtonX + buttonWidth / 2, jayGameButtonY + buttonHeight / 2);
+  text("Color Jumper", jayGameButtonX , jayGameButtonY );
 
   // then reset color so only the box with mouse on it is different color
   fill(124, 185, 9); 
 
-  if (MouseIsInsideBox(devGameButtonX, devGameButtonY, buttonWidth, buttonHeight)) {
+  if (MouseIsInsideCenteredBox(devGameButtonX, devGameButtonY, buttonWidth, buttonHeight)) {
     fill("orange");
   }
   rect(devGameButtonX, devGameButtonY, buttonWidth, buttonHeight);
   fill("black");
-  text("dev game", devGameButtonX + buttonWidth / 2, devGameButtonY + buttonHeight / 2);
+  textSize(22);
+  text("Target Shooter", devGameButtonX , devGameButtonY );
 
   fill(124, 185, 9); 
 
-  if (MouseIsInsideBox(griffGameButtonX, griffGameButtonY, buttonWidth, buttonHeight)) {
+  textSize(24);
+  if (MouseIsInsideCenteredBox(griffGameButtonX, griffGameButtonY, buttonWidth, buttonHeight)) {
     fill("orange");
   }
   rect(griffGameButtonX, griffGameButtonY, buttonWidth, buttonHeight);
   fill("black");
-  text("griff game", griffGameButtonX + buttonWidth / 2, griffGameButtonY + buttonHeight / 2);
+  text("Pong", griffGameButtonX , griffGameButtonY );
 
   fill(124, 185, 9); 
 
-  if (MouseIsInsideBox(jorgeGameButtonX, jorgeGameButtonY, buttonWidth, buttonHeight)) {
+  if (MouseIsInsideCenteredBox(jorgeGameButtonX, jorgeGameButtonY, buttonWidth, buttonHeight)) {
     fill("orange");
   }
   rect(jorgeGameButtonX, jorgeGameButtonY, buttonWidth, buttonHeight);
   fill("black");
-  text("jorge game", jorgeGameButtonX + buttonWidth / 2, jorgeGameButtonY + buttonHeight / 2);
+  text("Egg Cracker", jorgeGameButtonX , jorgeGameButtonY );
 
   fill(124, 185, 9); 
 
-  if (MouseIsInsideBox(sandyGameButtonX, sandyGameButtonY, buttonWidth, buttonHeight)) {
+  if (MouseIsInsideCenteredBox(sandyGameButtonX, sandyGameButtonY, buttonWidth, buttonHeight)) {
     fill("orange");
   }
   rect(sandyGameButtonX, sandyGameButtonY, buttonWidth, buttonHeight);
   fill("black");
-  text("sandy game", sandyGameButtonX + buttonWidth / 2, sandyGameButtonY + buttonHeight / 2);
+  text("Fisherman", sandyGameButtonX , sandyGameButtonY );
+}
+
+function seconds() {
+  return millis() / 1000;
 }
 
 // this is an inbuilt function that fires whenever you press a key
@@ -96,19 +157,19 @@ function keyPressed() {
 
 function mousePressed() {
   // navigate to different pages based on what button is pressed
-  if (MouseIsInsideBox(jayGameButtonX, jayGameButtonY, buttonWidth, buttonHeight)) {
+  if (MouseIsInsideCenteredBox(jayGameButtonX, jayGameButtonY, buttonWidth, buttonHeight)) {
     OpenPage("jaysgame.html");
   }
-  else if (MouseIsInsideBox(devGameButtonX, devGameButtonY, buttonWidth, buttonHeight)) {
+  else if (MouseIsInsideCenteredBox(devGameButtonX, devGameButtonY, buttonWidth, buttonHeight)) {
     OpenPage("devsgame.html");
   } 
-  else if (MouseIsInsideBox(griffGameButtonX, griffGameButtonY, buttonWidth, buttonHeight)) {
+  else if (MouseIsInsideCenteredBox(griffGameButtonX, griffGameButtonY, buttonWidth, buttonHeight)) {
     OpenPage("griffsgame.html");
   } 
-  else if (MouseIsInsideBox(jorgeGameButtonX, jorgeGameButtonY, buttonWidth, buttonHeight)) {
+  else if (MouseIsInsideCenteredBox(jorgeGameButtonX, jorgeGameButtonY, buttonWidth, buttonHeight)) {
     OpenPage("jorgesgame.html");
   }
-  else if (MouseIsInsideBox(sandyGameButtonX, sandyGameButtonY, buttonWidth, buttonHeight)) {
+  else if (MouseIsInsideCenteredBox(sandyGameButtonX, sandyGameButtonY, buttonWidth, buttonHeight)) {
     OpenPage("sandysgame.html");
   }
 }
