@@ -26,7 +26,7 @@ function setup() {
     for (var i = 0; i < circleCount; i++) {
         circleX[i] = random(0, canvasX);
         circleY[i] = random(0, canvasY);
-        circleSpeed[i] = random(4, 7);
+        circleSpeed[i] = random(3, 5);
 
         if (random(1) > 0.5) {
             circleSpeed[i] = -circleSpeed[i];
