@@ -46,7 +46,7 @@ function setup()
 function draw()
 {
   background(181, 116, 222); 
-  fill(124, 185, 9);
+  fill(255, 195, 11);
 
   push();
   translate(canvasX / 2, canvasY / 2);
@@ -54,10 +54,6 @@ function draw()
   image(ferrisWheel, wheelX - wheelW / 2, wheelY - wheelH / 2, wheelW, wheelH);
   pop();
   wheelAngle += speed;
-
-  textAlign(CENTER, CENTER);
-  textSize(50); 
-  text("The Arcade Something", canvasX / 2, canvasY / 3);
 
   let centerX = width / 2;
   let centerY = height / 2;
@@ -81,6 +77,16 @@ function draw()
 
   ButtonsAndText();
 
+  stroke("black");
+  strokeWeight(3);
+  textAlign(CENTER, CENTER);
+  textSize(50); 
+  fill(255, 195, 11);
+  text("Welcome To", canvasX / 2, canvasY / 2.5 - 65);
+  text("Wack Packo", canvasX / 2, canvasY / 2.5);
+  textSize(25); 
+  text("Select a game to begin!", canvasX / 2, canvasY / 2 - 25);
+
   // if (seconds() >= nextRotateTime) {
   //   angle += speed;
   //   nextRotateTime = seconds() + timeBetweenRotate;
@@ -100,47 +106,57 @@ function ButtonsAndText() {
   if (MouseIsInsideCenteredBox(jayGameButtonX, jayGameButtonY, buttonWidth, buttonHeight)) {
     fill("orange");
   }
+  strokeWeight(1);
   rect(jayGameButtonX, jayGameButtonY, buttonWidth, buttonHeight);
   fill("black");
+  strokeWeight(0);
   text("Color Jumper", jayGameButtonX , jayGameButtonY );
 
   // then reset color so only the box with mouse on it is different color
-  fill(124, 185, 9); 
+  fill(255, 195, 11); 
 
   if (MouseIsInsideCenteredBox(devGameButtonX, devGameButtonY, buttonWidth, buttonHeight)) {
     fill("orange");
   }
+  strokeWeight(1);
   rect(devGameButtonX, devGameButtonY, buttonWidth, buttonHeight);
   fill("black");
   textSize(22);
+  strokeWeight(0);
   text("Target Shooter", devGameButtonX , devGameButtonY );
 
-  fill(124, 185, 9); 
+  fill(255, 195, 11); 
 
   textSize(24);
   if (MouseIsInsideCenteredBox(griffGameButtonX, griffGameButtonY, buttonWidth, buttonHeight)) {
     fill("orange");
   }
+  strokeWeight(1);
   rect(griffGameButtonX, griffGameButtonY, buttonWidth, buttonHeight);
   fill("black");
+  strokeWeight(0);
   text("Pong", griffGameButtonX , griffGameButtonY );
 
-  fill(124, 185, 9); 
+  fill(255, 195, 11); 
 
   if (MouseIsInsideCenteredBox(jorgeGameButtonX, jorgeGameButtonY, buttonWidth, buttonHeight)) {
     fill("orange");
   }
+  strokeWeight(1);
   rect(jorgeGameButtonX, jorgeGameButtonY, buttonWidth, buttonHeight);
   fill("black");
+  strokeWeight(0);
   text("Egg Cracker", jorgeGameButtonX , jorgeGameButtonY );
 
-  fill(124, 185, 9); 
+  fill(255, 195, 11); 
 
   if (MouseIsInsideCenteredBox(sandyGameButtonX, sandyGameButtonY, buttonWidth, buttonHeight)) {
     fill("orange");
   }
+  strokeWeight(1);
   rect(sandyGameButtonX, sandyGameButtonY, buttonWidth, buttonHeight);
   fill("black");
+  strokeWeight(0);
   text("Fisherman", sandyGameButtonX , sandyGameButtonY );
 }
 
