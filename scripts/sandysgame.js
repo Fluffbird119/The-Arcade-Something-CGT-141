@@ -379,7 +379,7 @@ function colorFish(img, color) {
 // Turns an item name into a lowercase, hyphenated PNG filename and loads it into the sprites. Loading finishes later; missing images are ignored so the drawing functions can use their fallback shapes.
 function loadSprite(name) {
     var fileName = name.toLowerCase().replace(/ /g, "-") + ".png";
-    loadImage("../sandy-images/" + fileName, function (img) { sprites[name] = img; }, function () {});
+    loadImage("../images/sandysimages/" + fileName, function (img) { sprites[name] = img; }, function () {});
 }
 
 // Requests the scenery, hook, base fish images, and every named fish and trash image.
